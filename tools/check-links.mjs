@@ -17,6 +17,7 @@ import {
   hasTerminalDirectorySeparator,
 } from "./requested-file-identity.mjs";
 import { observations } from "./link-frontmatter.mjs";
+import { validatePhysicalTarget } from "./physical-link-target.mjs";
 
 // Raw parent traversal after a symlink can resolve a different physical file
 // from the lexical identity sent to Linkinator. Reject that ambiguity only;
@@ -229,6 +230,7 @@ try {
     throw new Error("Supply repository-relative local Markdown paths.");
   }
   const root = process.cwd();
+  const physicalRoot = await realpath(root);
   const requested = new Map();
   for (const path of paths) {
     if (isAbsolute(path))
@@ -237,7 +239,6 @@ try {
       );
     const terminalSeparator = hasTerminalDirectorySeparator(path);
     // Preserve published main's lexical selector/existence semantics.
-    // This transport boundary is not a physical containment check.
     const identity = repositoryIdentity(root, path);
     await rejectSymlinkParentTraversal(root, path);
     if (terminalSeparator) {
@@ -255,6 +256,14 @@ try {
       throw new Error(
         `Requested-file attestation failed: not an existing file: ${JSON.stringify(path)}`,
       );
+    try {
+      await validatePhysicalTarget(physicalRoot, resolve(root, identity));
+    } catch (error) {
+      throw new Error(
+        `Requested-file attestation failed for ${JSON.stringify(path)}: ${error.message}`,
+        { cause: error },
+      );
+    }
     requested.set(identity, path);
   }
   const pages = [];

@@ -337,7 +337,7 @@ test("outside-root symlink targets fail closed before local fragment checks", (t
   }
   const selected = checkLinks(dir, ["outsideAlias/secret.md"]);
   assert.equal(selected.status, 2, selected.output);
-  assert.match(selected.stderr, /unsafe or unverified local URL/);
+  assert.match(selected.stderr, /target resolves outside the repository/);
   writeFileSync(
     join(dir, "source.md"),
     "# Source\n\n[inside](insideAlias/inside.md#inside)\n",
@@ -1066,7 +1066,7 @@ test(
           assert.match(
             result.stderr,
             outside
-              ? /unsafe or unverified local URL/
+              ? /target resolves outside the repository/
               : ambiguous
                 ? /ambiguous parent traversal through symlink/
                 : missing

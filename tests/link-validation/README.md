@@ -77,8 +77,10 @@ production dependencies. Neither the guard nor other test controls are imported
 by the production entry point.
 
 Requested-selector semantics deliberately retain published main's lexical
-normalization and normalized-file existence check. There is no A4 final-realpath
-or file-ID guard, component/hop auditor or root-alias provenance predicate.
+normalization and normalized-file existence check. A canonical-path preflight of
+the normalized selected file now rejects outside-resolving inputs before the
+Linkinator run. Raw-to-normalized file identity, component and hop auditing,
+root-alias provenance, and native provider identity remain outside this check.
 The inherited-behavior controls expose, rather than clear, raw symlink/parent
 false-green and root-excursion/reentry risks. URL attestation is not physical
 selection proof. Portable Windows cases demonstrate case folding only; no native
@@ -112,8 +114,8 @@ selectors receive an extra `lstat` of the main-normalized selected entry. An
 ordinary final file/hardlink rejects the separator; a final symlink proceeds
 only through the unchanged normalized `stat.isFile`, native URL check and page
 attestation. Failed metadata, broken/looping symlinks and non-files fail closed.
-This preserves tested ordinary selector compatibility, not raw physical identity
-or containment. Markdown links to directory destinations ending `/` are unchanged.
+This preserves tested ordinary selector compatibility. The canonical preflight
+checks the normalized selected file in a stable checkout. Markdown links to directory destinations ending `/` are unchanged.
 
 The native macOS regression matrix exercises all 29 selectors with valid and
 broken content: 52 ordinary observations must match main; six POSIX backslash
