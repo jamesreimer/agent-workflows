@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   writeFileSync,
   rmSync,
   symlinkSync,
@@ -27,6 +28,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const cli = join(root, "tools/check-links.mjs");
 const control = pathToFileURL(
   join(root, "tests/link-validation/import-control.mjs"),
+).href;
+const observer = pathToFileURL(
+  join(root, "tests/link-validation/containment-observer.mjs"),
 ).href;
 const contractBytes = readFileSync(
   join(root, "tests/link-validation/contract.json"),
@@ -72,6 +76,39 @@ function checkLinks(dir, paths, mode) {
     ...process.env,
     LINK_TEST_CONTROL: mode || "",
   });
+}
+function checkLinksObserved(parent, dir, paths) {
+  const canonicalParent = realpathSync(parent);
+  const canonicalDir = realpathSync(dir);
+  const log = join(canonicalParent, "containment-observer.jsonl");
+  rmSync(log, { force: true });
+  const result = runNode(canonicalDir, ["--import", observer, cli, ...paths], {
+    ...process.env,
+    LINK_OBSERVE_PARENT: canonicalParent,
+    LINK_OBSERVE_ROOT: canonicalDir,
+    LINK_OBSERVE_LOG: log,
+  });
+  const events = readFileSync(log, "utf8")
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  const outside = events.filter((event) => event.kind === "fs");
+  assert.deepEqual(
+    outside.filter(
+      (event) => event.access === "content" || event.access === "open",
+    ),
+    [],
+  );
+  return {
+    ...result,
+    outside,
+    requests: events
+      .filter((event) => event.kind === "http")
+      .map((event) => event.url),
+    inRootContent: events.some(
+      (event) => event.kind === "fs-in-root" && event.access === "content",
+    ),
+  };
 }
 for (const contractCase of contract.cases) {
   test(`Link contract: ${contractCase.name}`, (t) => {
@@ -307,12 +344,12 @@ test("outside-root symlink targets fail closed before local fragment checks", (t
   const dir = join(parent, "repo");
   try {
     symlinkSync(
-      "../outside",
+      join(parent, "outside"),
       join(dir, "outsideAlias"),
       process.platform === "win32" ? "junction" : "dir",
     );
     symlinkSync(
-      "docs",
+      join(dir, "docs"),
       join(dir, "insideAlias"),
       process.platform === "win32" ? "junction" : "dir",
     );
@@ -328,21 +365,30 @@ test("outside-root symlink targets fail closed before local fragment checks", (t
       join(dir, "source.md"),
       `# Source\n\n[outside](outsideAlias/secret.md#${fragment})\n`,
     );
-    const result = checkLinks(dir, ["source.md"]);
+    const result = checkLinksObserved(parent, dir, ["source.md"]);
+    assert.ok(result.requests.includes("/source.md"));
+    assert.ok(!result.requests.some((url) => url.startsWith("/outsideAlias/")));
     assert.equal(result.status, 2, result.output);
     assert.equal(result.stdout, "");
     assert.match(result.stderr, /unsafe or unverified local URL/);
     assert.match(result.stderr, /physical target outside checkout/);
     assert.match(result.stderr, /selected inputs:.*source.md/);
   }
-  const selected = checkLinks(dir, ["outsideAlias/secret.md"]);
+  const selected = checkLinksObserved(parent, dir, ["outsideAlias/secret.md"]);
+  assert.ok(
+    selected.outside.some((event) => event.op === "fs.promises.realpath"),
+  );
+  assert.ok(!selected.outside.some((event) => event.op === "fs.promises.stat"));
+  assert.ok(!selected.requests.some((url) => url.startsWith("/outsideAlias/")));
   assert.equal(selected.status, 2, selected.output);
   assert.match(selected.stderr, /target resolves outside the repository/);
   writeFileSync(
     join(dir, "source.md"),
     "# Source\n\n[inside](insideAlias/inside.md#inside)\n",
   );
-  const inside = checkLinks(dir, ["source.md"]);
+  const inside = checkLinksObserved(parent, dir, ["source.md"]);
+  assert.ok(inside.requests.includes("/insideAlias/inside.md"));
+  assert.ok(inside.inRootContent);
   assert.equal(inside.status, 0, inside.output);
 });
 
@@ -372,7 +418,16 @@ test("outside-root symlinked directory index fails closed", (t) => {
     "docs#outside-marker",
   ]) {
     writeFileSync(join(dir, "source.md"), `# Source\n\n[x](${target})\n`);
-    const result = checkLinks(dir, ["source.md"]);
+    const result = checkLinksObserved(parent, dir, ["source.md"]);
+    assert.ok(result.requests.includes("/source.md"));
+    assert.ok(!result.requests.some((url) => url.startsWith("/docs/")));
+    if (!target.startsWith("docs/")) {
+      assert.ok(
+        result.requests.some(
+          (url) => url.startsWith("/docs#") || url === "/docs",
+        ),
+      );
+    }
     assert.equal(result.status, 2, result.output);
     assert.equal(result.stdout, "");
     assert.match(result.stderr, /unsafe or unverified local URL/);

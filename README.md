@@ -209,7 +209,14 @@ procedure; passing validation does not authorize a release.
 
 Install Python 3.12 or later and Node.js 24.22.3 or a later Node 24 release
 (including npm). CI selects exactly Node 24.22.3.
-The repository development-tooling requirement is separate from the Python 3.10+ requirement for copied skill scripts.
+Repository validation and its system-language Python hooks require Python 3.12
+or later. Activate the development environment or put its executable directory
+first on PATH and confirm that `python3 --version` reports a supported version.
+Calling the venv's pre-commit by absolute path still leaves system hooks using
+the shell's `python3`.
+
+The copied role-orchestration scripts retain Python 3.10 or later. CI exercises
+their focused standard-library tests on Python 3.10 in a separate job.
 The package engine and `.npmrc` enforce this Node 24 minimum at installation;
 keep it on PATH when running the system hooks:
 

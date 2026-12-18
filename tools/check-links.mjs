@@ -240,10 +240,11 @@ try {
     const terminalSeparator = hasTerminalDirectorySeparator(path);
     // Preserve published main's lexical selector/existence semantics.
     const identity = repositoryIdentity(root, path);
+    const file = resolve(root, identity);
     await rejectSymlinkParentTraversal(root, path);
     if (terminalSeparator) {
       // Match main's normalized final-entry distinction, not raw OS traversal.
-      const entry = await lstat(resolve(root, identity)).catch(() => undefined);
+      const entry = await lstat(file).catch(() => undefined);
       if (!entry?.isSymbolicLink())
         throw new Error(
           entry?.isFile()
@@ -251,19 +252,21 @@ try {
             : `Requested-file attestation failed: not an existing file: ${JSON.stringify(path)}`,
         );
     }
-    const info = await stat(resolve(root, identity)).catch(() => undefined);
+    try {
+      await validatePhysicalTarget(physicalRoot, file);
+    } catch (error) {
+      const reason =
+        error.code === "ELOOP" ? "not an existing file" : error.message;
+      throw new Error(
+        `Requested-file attestation failed for ${JSON.stringify(path)}: ${reason}`,
+        { cause: error },
+      );
+    }
+    const info = await stat(file).catch(() => undefined);
     if (!info?.isFile())
       throw new Error(
         `Requested-file attestation failed: not an existing file: ${JSON.stringify(path)}`,
       );
-    try {
-      await validatePhysicalTarget(physicalRoot, resolve(root, identity));
-    } catch (error) {
-      throw new Error(
-        `Requested-file attestation failed for ${JSON.stringify(path)}: ${error.message}`,
-        { cause: error },
-      );
-    }
     requested.set(identity, path);
   }
   const pages = [];

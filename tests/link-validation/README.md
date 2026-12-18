@@ -76,6 +76,14 @@ expansion. Thus the test does not execute resource-amplification payloads or pat
 production dependencies. Neither the guard nor other test controls are imported
 by the production entry point.
 
+The containment observer checks the adapted CLI's fixture requests and filesystem
+operations for contained aliases, blocked targets and implicit indexes, redirects,
+and outside-resolving initial inputs. The initial-input regression confirms that
+preflight rejects the target before `stat` and before a request for that input.
+Observation is bounded to instrumented operations in the synthetic fixture tree.
+The link-test hook prints its TAP results in CI, including Windows permission
+skips and cases limited to POSIX. Report skipped cases separately from passes.
+
 Requested-selector semantics deliberately retain published main's lexical
 normalization and normalized-file existence check. A canonical-path preflight of
 the normalized selected file now rejects outside-resolving inputs before the

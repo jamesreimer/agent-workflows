@@ -60,6 +60,7 @@ repos:
         name: Test local link validation
         language: system
         entry: npm run test:links
+        verbose: true
         always_run: true
         pass_filenames: false
 
