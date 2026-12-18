@@ -207,14 +207,22 @@ procedure; passing validation does not authorize a release.
 
 ## Run checks
 
-Install Python 3.10 or later and Node.js 24.22.3 or a later Node 24 release
+Install Python 3.12 or later and Node.js 24.22.3 or a later Node 24 release
 (including npm). CI selects exactly Node 24.22.3.
+Repository validation and its system-language Python hooks require Python 3.12
+or later. Activate the development environment or put its executable directory
+first on PATH and confirm that `python3 --version` reports a supported version.
+Calling the venv's pre-commit by absolute path still leaves system hooks using
+the shell's `python3`.
+
+The copied role-orchestration scripts retain Python 3.10 or later. CI exercises
+their focused standard-library tests on Python 3.10 in a separate job.
 The package engine and `.npmrc` enforce this Node 24 minimum at installation;
 keep it on PATH when running the system hooks:
 
 ```sh
 npm ci --ignore-scripts
-python3 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 git add <intended-paths>
 .venv/bin/pre-commit run --all-files --show-diff-on-failure
@@ -222,7 +230,7 @@ git diff --check
 npm audit
 ```
 
-On Windows use `.venv\Scripts\python.exe` and
+On Windows, create the environment with `py -3.12 -m venv .venv` and use `.venv\Scripts\python.exe` and
 `.venv\Scripts\pre-commit.exe`. Initial installation needs network access;
 required link checking is offline. Retain audit output and its exit status;
 nonzero findings require the [local risk disposition](CONTRIBUTING.md#local-artifact-checks)

@@ -17,6 +17,7 @@ import {
   hasTerminalDirectorySeparator,
 } from "./requested-file-identity.mjs";
 import { observations } from "./link-frontmatter.mjs";
+import { validatePhysicalTarget } from "./physical-link-target.mjs";
 
 // Raw parent traversal after a symlink can resolve a different physical file
 // from the lexical identity sent to Linkinator. Reject that ambiguity only;
@@ -229,6 +230,7 @@ try {
     throw new Error("Supply repository-relative local Markdown paths.");
   }
   const root = process.cwd();
+  const physicalRoot = await realpath(root);
   const requested = new Map();
   for (const path of paths) {
     if (isAbsolute(path))
@@ -237,12 +239,12 @@ try {
       );
     const terminalSeparator = hasTerminalDirectorySeparator(path);
     // Preserve published main's lexical selector/existence semantics.
-    // This transport boundary is not a physical containment check.
     const identity = repositoryIdentity(root, path);
+    const file = resolve(root, identity);
     await rejectSymlinkParentTraversal(root, path);
     if (terminalSeparator) {
       // Match main's normalized final-entry distinction, not raw OS traversal.
-      const entry = await lstat(resolve(root, identity)).catch(() => undefined);
+      const entry = await lstat(file).catch(() => undefined);
       if (!entry?.isSymbolicLink())
         throw new Error(
           entry?.isFile()
@@ -250,7 +252,17 @@ try {
             : `Requested-file attestation failed: not an existing file: ${JSON.stringify(path)}`,
         );
     }
-    const info = await stat(resolve(root, identity)).catch(() => undefined);
+    try {
+      await validatePhysicalTarget(physicalRoot, file);
+    } catch (error) {
+      const reason =
+        error.code === "ELOOP" ? "not an existing file" : error.message;
+      throw new Error(
+        `Requested-file attestation failed for ${JSON.stringify(path)}: ${reason}`,
+        { cause: error },
+      );
+    }
+    const info = await stat(file).catch(() => undefined);
     if (!info?.isFile())
       throw new Error(
         `Requested-file attestation failed: not an existing file: ${JSON.stringify(path)}`,
