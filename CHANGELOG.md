@@ -7,8 +7,8 @@ _This pre-1.0 release updates the supported workflow contracts. Behavioral quali
 ### Changed
 
 - **Breaking:** Align Planning, Implementation, Independent Review, Publication, and their handoffs with Architectural Reasoning 3.0, Operational Execution Contract 2.0, and Review Integrity 1.0. Update copied contracts deliberately and preserve each consumer's adopted sources and authority ([`10e7b5b`](https://github.com/jamesreimer/agent-workflows/commit/10e7b5b1b8091e51be268100b4257ca8bd7037f5), [#68](https://github.com/jamesreimer/agent-workflows/pull/68))
+- **Breaking:** Require Python 3.12+ on PATH for repository system hooks and pre-commit 4.7.0. Keep Python 3.10+ for copied role-orchestration scripts and qualify that floor in a focused CI job ([`94e3fbf`](https://github.com/jamesreimer/agent-workflows/commit/94e3fbf916db562fa3dcc31381de8b83c15ea8fc), [#78](https://github.com/jamesreimer/agent-workflows/pull/78))
 - Require material interface evidence and clearer review assertions, finding effects, and disposition authority across the reviewed-change workflow ([`10e7b5b`](https://github.com/jamesreimer/agent-workflows/commit/10e7b5b1b8091e51be268100b4257ca8bd7037f5), [#68](https://github.com/jamesreimer/agent-workflows/pull/68))
-- **Breaking for repository development:** Require Python 3.12+ on PATH for system hooks and pre-commit 4.7.0. Keep Python 3.10+ for copied role-orchestration scripts and qualify that floor in a focused CI job ([`94e3fbf`](https://github.com/jamesreimer/agent-workflows/commit/94e3fbf916db562fa3dcc31381de8b83c15ea8fc), [#78](https://github.com/jamesreimer/agent-workflows/pull/78))
 
 ### Fixed
 
