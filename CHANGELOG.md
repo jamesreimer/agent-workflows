@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0] - 2026-12-21
+
+_This pre-1.0 release updates the supported workflow contracts. Behavioral qualification and support for the Working Research & Decision prototype remain outside this release._
+
+### Changed
+
+- **Breaking:** Align Planning, Implementation, Independent Review, Publication, and their handoffs with Architectural Reasoning 3.0, Operational Execution Contract 2.0, and Review Integrity 1.0. Keep Architectural Reasoning deliberately pinned to edition 3.0. Newer editions await assessment under [#64](https://github.com/jamesreimer/agent-workflows/issues/64). Update copied contracts deliberately and preserve each consumer's adopted sources and authority ([`10e7b5b`](https://github.com/jamesreimer/agent-workflows/commit/10e7b5b1b8091e51be268100b4257ca8bd7037f5), [#68](https://github.com/jamesreimer/agent-workflows/pull/68))
+- **Breaking:** Require Python 3.12+ on PATH for repository system hooks and pre-commit 4.7.0. Keep Python 3.10+ for copied role-orchestration scripts and qualify that floor in a focused CI job ([`94e3fbf`](https://github.com/jamesreimer/agent-workflows/commit/94e3fbf916db562fa3dcc31381de8b83c15ea8fc), [#78](https://github.com/jamesreimer/agent-workflows/pull/78))
+- Require material interface evidence and clearer review assertions, finding effects, and disposition authority across the reviewed-change workflow ([`10e7b5b`](https://github.com/jamesreimer/agent-workflows/commit/10e7b5b1b8091e51be268100b4257ca8bd7037f5), [#68](https://github.com/jamesreimer/agent-workflows/pull/68))
+- Update the Working Research & Decision workflow, Evidence → Challenge handoff, and their bundled copies. Retain their Working status. Support, promotion, and behavioral qualification remain outside v0.4.0 ([`10e7b5b`](https://github.com/jamesreimer/agent-workflows/commit/10e7b5b1b8091e51be268100b4257ca8bd7037f5), [#68](https://github.com/jamesreimer/agent-workflows/pull/68))
+
+### Fixed
+
+- Update ESLint to 10.17.0 and Markdownlint CLI2 to 0.24.2 with supported dependency resolutions for repository validation advisories ([`9e1ba18`](https://github.com/jamesreimer/agent-workflows/commit/9e1ba18cab335955cc5d8360573fd0a17f52e96a), [#77](https://github.com/jamesreimer/agent-workflows/pull/77))
+- Preflight physical containment for the normalized initial link input before the subsequent attestation `stat` that checks for an existing regular file. Preserve literal URL transport, exact-input attestation, and the existing server lifecycle, and show platform-specific link-test skips in hosted logs ([`94e3fbf`](https://github.com/jamesreimer/agent-workflows/commit/94e3fbf916db562fa3dcc31381de8b83c15ea8fc), [#78](https://github.com/jamesreimer/agent-workflows/pull/78))
+
 ## [0.3.0] - 2026-11-15
 
 _Pre-1.0 source-library changes require deliberate consumer updates; governing-source pins remain unchanged and Working prototypes do not establish v1.0 qualification._
@@ -70,6 +86,7 @@ _Pre-1.0 source-library changes require deliberate consumer updates; governing-s
 
 _Initial pre-1.0 library release with four role profiles, five handoff templates, a reviewed-change composition, authority/evidence separation, and repository qualification support._
 
+[0.4.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.4.0
 [0.3.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.3.0
 [0.2.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.2.0
 [0.1.3]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.1.3
