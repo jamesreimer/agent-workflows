@@ -74,8 +74,9 @@ commit requires a new version and tag.
 The commands below use Git, the GitHub CLI, and a POSIX shell. Run them from the
 repository root. Replace placeholders with the selected version, full release
 commit SHA, and a release-notes path outside the checkout. Stop on command or
-verification failure; do not continue to a later publication step. Step 5 defines the sole exception for an audit reporting known findings:
-it requires an explicit current local risk disposition, never silent success.
+verification failure; do not continue to a later publication step. Step 5 defines
+the sole exception for an audit reporting known findings. It requires an explicit
+current local risk disposition.
 
 1. Confirm `origin` is `jamesreimer/agent-workflows`, fetch current `main` and
    tags, and require a clean working tree:
@@ -100,10 +101,9 @@ it requires an explicit current local risk disposition, never silent success.
 
    The release section may be prepared in the same PR as a release-bearing change
    if the dated section can be finalized and reviewed there before merge. In that
-   path, complete the release-delta accounting before the PR merges by accounting
-   for every applicable change since
-   the previous release, incorporate retained proposed summaries, and verify that
-   the prepared section accurately represents the whole intended release delta.
+   path, account for every applicable change since the previous release, incorporate
+   retained proposed summaries, and verify the dated section represents the whole
+   intended release delta before the PR merges.
    Earlier already-canonical changes may cite canonical commits while the current
    same-PR change cites its PR. Mixed reference forms are acceptable when they
    accurately reflect the changes' publication states.
@@ -151,8 +151,8 @@ it requires an explicit current local risk disposition, never silent success.
      re-review and qualify the revised exact candidate before relying on it.
    - After merge but before tag push, stop if the planned date becomes infeasible
      and correct through a new reviewed PR. Identify the resulting canonical
-     `main` commit, re-establish the
-     required reviewed-state / published-state correspondence, and fully qualify
+     `main` commit, re-establish the required reviewed-state / published-state
+     correspondence, and fully qualify
      that intended release commit before tagging. If a superseded local tag exists,
      confirm it is absent from the remote before replacing it. Preserve merged
      history.
@@ -258,8 +258,8 @@ it requires an explicit current local risk disposition, never silent success.
    follow step 3's reviewed correction procedure. Review changes since the
    previous release, or the full baseline for the first release. Finalize notes
    from the qualified changelog and detailed Git/PR/issue evidence, keeping
-   notable changes consistent and describing
-   consumer impact, incompatibilities, and deliberate adoption steps. Keep the
+   notable changes consistent and describing consumer impact, incompatibilities,
+   and deliberate adoption steps. Keep the
    notes outside the checkout so it remains clean. Confirm GitHub's detected
    license remains CC0-1.0 and retain the exact SHA, checks, and release decision
    in the project's work record.
