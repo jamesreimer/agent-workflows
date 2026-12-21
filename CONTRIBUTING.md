@@ -97,12 +97,14 @@ published commit, or reviewed-to-published correspondence evidence required for
 publication. A final PR reference leaves those publication-integrity identities
 and checks intact.
 
-Keep pending summaries in retained PR descriptions until a real release version
-and date are selected. Do not create an `Unreleased` section, invent a version,
-or attribute new work to an already published release. During release preparation,
-update the prepared section alongside further notable changes included in that
-release. Follow [release preparation](MAINTAINING.md#prepare-the-release) to
-curate summaries, including carried-forward work, against the entire delta.
+Keep pending summaries in retained PR descriptions. Draft changelog entries
+or release notes before selecting a date if useful, and keep those drafts
+undated in PR descriptions or external preparation records. Do not create an
+`Unreleased` section, invent a version or date, or attribute new work to an
+already published release. Once the dated section has been added, update it in
+the same PR as any further notable changes included in that release. Follow
+[release preparation](MAINTAINING.md#prepare-the-release) to curate summaries,
+including carried-forward work, against the entire delta.
 Use safe issue references under the [GitHub issue-closure guidance](roles/publication.md#github-issue-closure).
 
 The initial history from `v0.1.0` through `v0.2.0` is a retrospective backfill

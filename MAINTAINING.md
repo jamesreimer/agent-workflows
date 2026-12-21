@@ -74,8 +74,9 @@ commit requires a new version and tag.
 The commands below use Git, the GitHub CLI, and a POSIX shell. Run them from the
 repository root. Replace placeholders with the selected version, full release
 commit SHA, and a release-notes path outside the checkout. Stop on command or
-verification failure; do not continue to a later publication step. Step 4 defines the sole exception for an audit reporting known findings:
-it requires an explicit current local risk disposition, never silent success.
+verification failure; do not continue to a later publication step. Step 5 defines
+the sole exception for an audit reporting known findings. It requires an explicit
+current local risk disposition.
 
 1. Confirm `origin` is `jamesreimer/agent-workflows`, fetch current `main` and
    tags, and require a clean working tree:
@@ -87,36 +88,46 @@ it requires an explicit current local risk disposition, never silent success.
    ```
 
 2. Choose an unused version under the release identifiers above, checking local
-   and remote tags and GitHub Releases. Prepare the real `CHANGELOG.md` section
-   through ordinary reviewed work before selecting the final release candidate.
-   Review retained [PR summaries](CONTRIBUTING.md#changelog) since the previous
-   release, including carried-forward summaries. Compare them against the entire
-   release delta; resolve missing or unclear interpretation from retained evidence
-   and the responsible authors. Include all notable changes without treating
-   every PR as an entry.
+   and remote tags and GitHub Releases. Define the release scope and compare
+   every change since the previous release with the retained
+   [PR summaries](CONTRIBUTING.md#changelog), including carried-forward summaries.
+   Resolve missing or unclear interpretation from retained evidence and the
+   responsible authors. Include all notable changes. Draft changelog entries or
+   release notes, if useful, in PR descriptions or external preparation records
+   while the publication date is undecided. Review the substance and complete
+   preliminary qualification using applicable PR checks and other available
+   evidence before selecting the date. Complete the full exact-canonical release
+   qualification in steps 4 and 5.
 
    The release section may be prepared in the same PR as a release-bearing change
-   when the intended release version, release scope, and intended UTC publication
-   date are established. In that path, complete this step's release-delta accounting
-   before the release-bearing PR merges: account for every applicable change since
-   the previous release, incorporate retained proposed summaries, and verify that
-   the prepared section accurately represents the whole intended release delta.
+   if the dated section can be finalized and reviewed there before merge. In that
+   path, account for every applicable change since the previous release, incorporate
+   retained proposed summaries, and verify the dated section represents the whole
+   intended release delta before the PR merges.
    Earlier already-canonical changes may cite canonical commits while the current
    same-PR change cites its PR. Mixed reference forms are acceptable when they
    accurately reflect the changes' publication states.
 
-   Use a separate reviewed changelog-preparation PR when the intended version,
-   release scope, or intended UTC publication date is not established for the
-   substantive PR, when that PR has already merged without the release section,
-   or when correction is required after merge. Establish the release facts before
-   preparing the section in that later PR. Aggregating several previously merged
-   changes does not by itself require a separate changelog PR.
+   Use a separate reviewed changelog-preparation PR when the substantive PR will
+   merge or has already merged without the release section, or when correction is
+   required after merge. Either path can aggregate prior changes and defer the
+   date until finalization in step 3.
 
    Apply the [durable-reference guidance](CONTRIBUTING.md#changelog) to the effective
    squash-landing protection: squash creates a new canonical commit, so a same-PR
    entry uses the PR unless it refers to an earlier already-canonical change.
-   This changes preparation timing and reference selection, not publication
-   authority or the required independent review and correspondence evidence.
+   The required independent review, correspondence evidence and separate
+   publication authority apply in both paths.
+
+3. Select the intended UTC publication date immediately before finalizing the
+   `CHANGELOG.md` release section. Use the earliest feasible date unless an
+   intentional scheduling requirement calls for a later date. Account for
+   expected authorization, owner availability, time to complete protected merge
+   and exact canonical qualification, and time to publish and verify the release
+   on that UTC day. Finalize deliberately scheduled releases as close as
+   practicable to publication while leaving time for those gates. Review the
+   dated section through the ordinary PR process before selecting the canonical
+   release candidate.
 
    Follow [Common Changelog](https://common-changelog.org/): use
    `## [MAJOR.MINOR.PATCH] - YYYY-MM-DD`, a version without `v`, the intended UTC
@@ -138,11 +149,13 @@ it requires an explicit current local risk disposition, never silent success.
      the section and its links in the same PR. This includes crossing UTC midnight
      when the intended publication day changes. Perform proportionate ordinary
      re-review and qualify the revised exact candidate before relying on it.
-   - After merge but before tagging/publication, correct through a new reviewed
-     PR. Identify the resulting new canonical `main` commit, re-establish the
-     required reviewed-state / published-state correspondence, and fully qualify
-     that intended release commit before tagging. Do not rewrite already-merged
-     history to preserve the original planned candidate.
+   - After merge but before tag push, stop if the planned date becomes infeasible
+     and correct through a new reviewed PR. Identify the resulting canonical
+     `main` commit, re-establish the required reviewed-state / published-state
+     correspondence, and fully qualify
+     that intended release commit before tagging. If a superseded local tag exists,
+     confirm it is absent from the remote before replacing it. Preserve merged
+     history.
    - After publication, use the reviewed successor-correction path below. Preserve
      the published tag and tree without rewriting published history; any successor
      release requires its own authority. Never move, delete, replace, or recreate
@@ -152,7 +165,7 @@ it requires an explicit current local risk disposition, never silent success.
    use the [partial-publication stop-and-inspect procedure](#publish-and-verify)
    below, not the ordinary after-merge/pre-tag correction path.
 
-3. Select reviewed, merged work on `main` under the actual project contract,
+4. Select reviewed, merged work on `main` under the actual project contract,
    including required independent review and merge authority.
    Record the reviewed PR-head SHA and the resulting published SHA with their
    content correspondence evidence. A merge or squash can produce a different
@@ -177,7 +190,7 @@ it requires an explicit current local risk disposition, never silent success.
    and logs: it must be completed successfully and checkout must resolve the
    intended release commit. Missing or failed CI stops release preparation.
 
-4. Follow the [setup instructions](README.md#run-checks), then run the complete
+5. Follow the [setup instructions](README.md#run-checks), then run the complete
    qualification against this exact checked-out commit:
 
    ```sh
@@ -231,7 +244,7 @@ it requires an explicit current local risk disposition, never silent success.
    select and qualify the resulting published commit before proceeding. Never
    release uncommitted fixes or treat CI as publication permission.
 
-5. Recheck local tags, remote tags, and existing GitHub Releases to confirm the
+6. Recheck local tags, remote tags, and existing GitHub Releases to confirm the
    selected identifier is still unused. Inspect all results and paginate the release list if necessary:
 
    ```sh
@@ -240,11 +253,13 @@ it requires an explicit current local risk disposition, never silent success.
    gh release list --repo jamesreimer/agent-workflows --limit 100
    ```
 
-   A tag or release already using the intended identifier stops new creation;
-   do not overwrite it. Review changes since the previous release, or the full
-   baseline for the first release. Prepare notes from the changelog and detailed
-   Git/PR/issue evidence, keeping notable changes consistent and describing
-   consumer impact, incompatibilities, and deliberate adoption steps. Keep the
+   A tag or release already using the intended identifier stops new creation.
+   If the intended UTC date is no longer feasible, stop before tagging and
+   follow step 3's reviewed correction procedure. Review changes since the
+   previous release, or the full baseline for the first release. Finalize notes
+   from the qualified changelog and detailed Git/PR/issue evidence, keeping
+   notable changes consistent and describing consumer impact, incompatibilities,
+   and deliberate adoption steps. Keep the
    notes outside the checkout so it remains clean. Confirm GitHub's detected
    license remains CC0-1.0 and retain the exact SHA, checks, and release decision
    in the project's work record.
@@ -282,7 +297,11 @@ points to the right commit. Stop on a mismatch; do not normalize existing tags.
 ## Publish and verify
 
 Within the explicit release publication authorization, push only the verified
-tag without force:
+tag without force on the UTC date in the changelog heading. Immediately before
+pushing, check that it is that UTC date and that time remains to publish and
+verify the release. If the scheduled date is ahead, wait. If the planned window
+is no longer feasible, stop and follow step 3's reviewed correction procedure
+before pushing.
 
 ```sh
 git push origin "refs/tags/$tag"
@@ -307,7 +326,17 @@ SHA. `--exit-code` fails if a required ref is absent, including the peeled entry
 expected for an annotated tag. Failure stops publication without overwriting
 remote state.
 
-Only after successful tag verification, create and inspect its GitHub Release:
+After successful remote tag verification and immediately before creating the
+GitHub Release, confirm that the current UTC date matches the changelog heading.
+If the dates differ after the push, stop, inspect the remote tag and release
+state, and preserve the pushed tag. Completing a still-unpublished release on a
+different UTC date requires explicit recovery authorization for that date.
+Reverify the same remote tag object and target, confirm the release remains
+unpublished, and check the UTC date against the recovery authorization before
+completing publication. Afterward, record the actual publication date and use
+the reviewed successor correction process below.
+
+Once the date and authorization checks pass, create and inspect the GitHub Release:
 
 ```sh
 gh release create "$tag" --repo jamesreimer/agent-workflows --verify-tag \
@@ -332,7 +361,8 @@ record the discrepancy and correct the changelog through a reviewed successor PR
 Preserve the published tag and tree; any successor release needs its own authority.
 
 If publication fails after the tag push, inspect the actual remote tag and
-release state before any retry; preserve the published tag. Return failures or
+release state before any retry and preserve the pushed tag. Follow the recovery
+procedure above if the UTC date changes. Return failures or
 mismatches to Planning rather than moving, replacing, or deleting published
 state. On success, record the release URL, tag object, full release commit SHA,
 qualification and correspondence evidence, and any remaining conditions in the
