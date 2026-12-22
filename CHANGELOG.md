@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.1] - 2026-12-22
+
+### Changed
+
+- Update repository validation tooling to Marked 18.4.2 and Prettier 3.10.3 ([#82](https://github.com/jamesreimer/agent-workflows/pull/82)).
+
+### Fixed
+
+- Resolve [GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84) in repository validation by refreshing the locked parser dependencies to use `parse5@8.1.1` ([#87](https://github.com/jamesreimer/agent-workflows/pull/87)).
+
+_The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) affected range excludes the unchanged `glob@13.0.7`._
+
 ## [0.4.0] - 2026-12-21
 
 _This pre-1.0 release updates the supported workflow contracts. Behavioral qualification and support for the Working Research & Decision prototype remain outside this release._
@@ -87,6 +99,7 @@ _Pre-1.0 source-library changes require deliberate consumer updates; governing-s
 
 _Initial pre-1.0 library release with four role profiles, five handoff templates, a reviewed-change composition, authority/evidence separation, and repository qualification support._
 
+[0.4.1]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.4.1
 [0.4.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.4.0
 [0.3.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.3.0
 [0.2.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.2.0
