@@ -2,6 +2,8 @@
 
 ## [0.4.1] - 2026-12-22
 
+_The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) affected range excludes the unchanged `glob@13.0.7`._
+
 ### Changed
 
 - Update repository validation tooling to Marked 18.4.2 and Prettier 3.10.3 ([#82](https://github.com/jamesreimer/agent-workflows/pull/82)).
@@ -9,8 +11,6 @@
 ### Fixed
 
 - Resolve [GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84) in repository validation by refreshing the locked parser dependencies to use `parse5@8.1.1` ([#87](https://github.com/jamesreimer/agent-workflows/pull/87)).
-
-_The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) affected range excludes the unchanged `glob@13.0.7`._
 
 ## [0.4.0] - 2026-12-21
 
