@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0] - 2026-12-27
+
+_Research & Decision and Evidence → Challenge retain their Working status._
+
+### Changed
+
+- Advance the workflow governing-source pin to Architectural Reasoning 5.0. Distinguish adequacy, reasons to investigate an advancement, and reasons to adopt the result. Consider architecture-dependent evidence where material to comparing alternatives ([`f65b9d1`](https://github.com/jamesreimer/agent-workflows/commit/f65b9d1fe0c30b497a1f197d0a646220db92e766), [#91](https://github.com/jamesreimer/agent-workflows/pull/91)).
+- Check materially necessary capabilities, dependencies, and instructions against the delivered state in existing roles and handoffs. Reconcile the contribution and exact release correspondence checks with Repo Template, and regenerate the canonical delivery copies and manifest ([`f65b9d1`](https://github.com/jamesreimer/agent-workflows/commit/f65b9d1fe0c30b497a1f197d0a646220db92e766), [#91](https://github.com/jamesreimer/agent-workflows/pull/91)).
+
+### Fixed
+
+- Correct stale Markdownlint version guidance by referring to the locked dependencies for exact versions ([`f65b9d1`](https://github.com/jamesreimer/agent-workflows/commit/f65b9d1fe0c30b497a1f197d0a646220db92e766), [#91](https://github.com/jamesreimer/agent-workflows/pull/91)).
+
 ## [0.4.1] - 2026-12-27
 
 _The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) affected range excludes the unchanged `glob@13.0.7`._
@@ -100,6 +113,7 @@ _Pre-1.0 source-library changes require deliberate consumer updates; governing-s
 
 _Initial pre-1.0 library release with four role profiles, five handoff templates, a reviewed-change composition, authority/evidence separation, and repository qualification support._
 
+[0.5.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.5.0
 [0.4.1]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.4.1
 [0.4.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.4.0
 [0.3.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.3.0
