@@ -127,6 +127,14 @@ owners. Preserve unrelated work. Prepare an immutable candidate with its actual
 change summary, validation evidence, and limitations for
 [review](../handoffs/implementation-to-review.md).
 
+When a change could materially affect current guidance that people rely on,
+compare the candidate with the relevant instructions, examples and claims.
+Correct material discrepancies in the same change where authorized. Record the
+updates, any material reason guidance remains accurate, and any separately owned
+update and interim limits on reliance in the review handoff. Resolve material
+gaps in delivering or verifying the planned durable result within scope, or
+return them to the decision owner before claiming completion.
+
 When the work depends on an exact approved artifact or candidate identity, verify
 before mutation that the supplied content corresponds to the declared authoritative
 state, including claimed accepted corrections. A label such as `Candidate 3` is

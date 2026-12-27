@@ -144,6 +144,12 @@ Use relevant fields proportionately. A table row does not turn recommended
 context into a mandatory condition. Preserve required controls and explain material
 inapplicability; an empty placeholder supplies neither authority nor evidence.
 
+In **Actual change and affected consumers**, record material guidance updates and
+any material rationale for keeping guidance as written. Include separately owned
+corrections and interim limits on reliance in **Deviations, findings, and
+limitations**. Tie **Validation** to delivery of materially necessary capabilities
+and dependencies where the contract calls for those checks.
+
 | Input | Project-local value |
 | --- | --- |
 | Target and review request | `<repository>`, `<issue>`, `<bounded-review-question>` |

@@ -124,6 +124,12 @@ Use relevant fields proportionately. A table row does not turn recommended
 context into a mandatory condition. Preserve required controls and explain material
 inapplicability; an empty placeholder supplies neither authority nor evidence.
 
+Use **Objective and accepted architectural result** for the materially necessary
+parts of the intended durable state. Use **Required source inputs and
+delivered-asset targets** for the authoritative inputs and dependencies that the
+contract relies on. In **Validation and acceptance evidence**, identify how
+delivery and affected instructions will be checked where material to completion.
+
 | Input | Project-local value |
 | --- | --- |
 | Target and source of truth | `<repository>`, `<issue>`, `<canonical-records>` |

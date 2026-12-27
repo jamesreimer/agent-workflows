@@ -86,6 +86,13 @@ assumptions and actual exchange claims using the selected role guidance, within
 permitted access. Establish independence through your own assessment of the candidate
 and evidence, not merely the implementor's assurance.
 
+Where material to the decision, compare the durable result to the capabilities
+and dependencies it needs. When the claim depends on delivery, examine evidence
+of what was delivered. Verify affected guidance against the candidate and its
+authoritative sources, including relevant unchanged files. Check any material
+rationale for retaining guidance and report unresolved discrepancies and limits
+on reliance.
+
 Record governing standards, versions, and scope, or `Standards Templates: not
 adopted`, separately from the actual local authorizer and contract. For alternative
 standards, record accept/adapt/reject for affected mechanics, the reason, controlling

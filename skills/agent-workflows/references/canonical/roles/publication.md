@@ -115,6 +115,10 @@ use these workflow-local publication checks, informed by [PRI §§4–17](../GOV
 - Identify the authorized source state, intended completion, destination, and
   evidence connecting reviewed, authorized, and published content. A transformation
   needs correspondence evidence; a successful upload alone does not establish it.
+- Check that affected instructions describe the exact state being qualified and
+  that each distribution path supplies the content it promises. Recheck prior
+  evidence if relevant inputs changed or were unverified. Resolve material
+  discrepancies before the affected publication.
 - Say which identities are fixed (one state) or moving (declared to change), and
   what each release/component/content identity actually identifies. Without declared
   movement, treat an identity reasonably relied on as one state as fixed; technical

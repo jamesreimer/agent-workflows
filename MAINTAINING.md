@@ -202,6 +202,14 @@ current local risk disposition.
      test -z "$(git status --porcelain)"
    ```
 
+   Verify that affected public guidance and consumer instructions describe the
+   exact merged state being qualified and that each distribution path supplies
+   the files it promises. This includes repository source and, where applicable,
+   the copied skill's declared inputs and bundled canonical references. Reuse
+   prior review and qualification evidence when the relevant inputs still match.
+   Check unverified claims or files and resolve material discrepancies before
+   tagging.
+
    After the checks above succeed, run the audit separately so its complete
    output and actual exit status are retained, including a nonzero result:
 

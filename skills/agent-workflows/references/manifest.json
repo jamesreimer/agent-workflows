@@ -2,19 +2,19 @@
   "schema_version": 1,
   "canonical_sources": {
     "handoffs/evidence-to-challenge.md": "04d4f86a3950a0ebc21d3e8710c57bd0d070dfc3eb844843a652f62fd4163fda",
-    "handoffs/implementation-to-review.md": "54cac6ea765d6bacf2d0bfdc7befdd0b68eb21583fb45c67788b7e2ec24180f3",
-    "handoffs/planning-to-implementation.md": "afdbac4664a30e897cb912566b7d77c38cc578e9028207dfaf753ebf42a94a58",
+    "handoffs/implementation-to-review.md": "37d5266e142183826b8f61fec6167b2890df36b05a7e46b27401b46084f17cc8",
+    "handoffs/planning-to-implementation.md": "e4c6b7790f075774ae5f964bd1786194b9026e4f1c811871f2cc544169844727",
     "handoffs/return-of-control.md": "7e9dbc2a76601fdc83e78667ad51239c9e5f21ddb849f1724f3d880240e5f876",
     "handoffs/review-to-correction.md": "102854cef1c3c0edff5df9dfcd8a9caa5a7d7f0450efa1bbe6b0bdf1b75b1105",
-    "handoffs/review-to-publication.md": "dfc140217357bc821e15a141d82d4e9ba45f61e35e9564cb66b4c8f8a9c28fb9",
-    "roles/implementation.md": "a8df813044e42b114aa56ba7d191fadad6e9c2ff0c14533442b0cae5973b8d4d",
-    "roles/independent-review.md": "2b2a7db1611e276174c8247b066febc33f837b80206e770b34136babe68083d1",
-    "roles/planning.md": "2253acee22856551d194fb93556f65bef5d903aaba965d4c0a686d00f45b293f",
-    "roles/publication.md": "378b92748beba54f37ea167faaba0019906a21de2502ebaa7dd4bcc0e04ce11b",
-    "workflows/research-and-decision.md": "938a86f61b7cd209cad27a19e094d8e3b9dc385fc900ab918dfdf0b8e40c8690",
-    "workflows/reviewed-change.md": "b7274b529a227b334390c76b2ffddbb250b768da211d60ebef7e6b1cb32090ac"
+    "handoffs/review-to-publication.md": "c6bfe5ea80dfc9c40fc9197a77e883cf6411682c8068691cb80a725a1c0135dd",
+    "roles/implementation.md": "385294d60890d287097b6b32d2dd6db04db2e1b3ebd0b6e509a4cb946f579723",
+    "roles/independent-review.md": "26bc3a37b98414c0c89d361c7df5ffbd81eb059b3d015fe3bf7c78020f08f327",
+    "roles/planning.md": "a7da31cafbb9157539ca67308698e76ad0f07163c7f30f91ccdf01a3205e16f1",
+    "roles/publication.md": "a40b21ce9bb1310d13731e95ca28b39b1f6bf339cb98d237f62bb242b0a70d58",
+    "workflows/research-and-decision.md": "918f8b9f81d4084011e3e45bcabdccf0f4b847ab06e7fb0afd5aa0a1f8d4cc7e",
+    "workflows/reviewed-change.md": "4db45abc51443a39b08d0af88820a62dcba543f75cd7a3f240aa70bf2069da7c"
   },
   "support_sources": {
-    "GOVERNING-SOURCES.md": "b8eacc211286e0c8864eab53102355be016b8d377ed9c57225ac42129c427e35"
+    "GOVERNING-SOURCES.md": "725e091278865f343535b87564c517a350d3cbf9c2ad55582ed0d5eaf0b7806c"
   }
 }
