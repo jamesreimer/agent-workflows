@@ -30,6 +30,13 @@ dispositions; a settled design is distinct from an implemented and verified fina
 state (AR §13). These architectural conditions are not a general AR requirement
 for every nonarchitectural research decision.
 
+When AR applies to the question, use [Planning's §8 guidance](../roles/planning.md#source-derived-guidance)
+to distinguish whether an advancement merits investigation from whether the
+result merits adoption. For architectural alternatives, preserve the conditional
+recommendation to consider material architecture-dependent effects on obtaining
+evidence across the lifecycle. Preserve the required evidence and the
+justification tests for added complexity (AR §8).
+
 Where OEC applies, its actual scope (§2) controls. Consequential work requires its
 reviewed execution contract before that activity, including objective, scope,
 completion, validation and materially necessary protected boundaries (OEC §§4–5, 10).
@@ -166,6 +173,12 @@ or any unresolved decision as well as at completion.
    Include retain/no action and, where the contract permits, defer as legitimate
    outcomes. Distinguish criteria for completing research from criteria for
    approving the subject being studied.
+   For an architectural question, separate the reason to investigate from the
+   criteria for recommending adoption. Use [Planning's durable-result guidance](../roles/planning.md#workflow-local-operational-guidance)
+   to account for material dependencies and lifecycle responsibilities in the
+   alternatives and criteria. The existing criteria can capture material
+   differences in the ability, cost or timeliness of obtaining required
+   evidence across units and later lifecycle stages.
 2. **Bound authority.** Record actual governing standards, versions and scope or
    `Standards Templates: not adopted`, separately from the authorizer and contract.
    For alternative standards, record accept/adapt/reject for affected mechanics,

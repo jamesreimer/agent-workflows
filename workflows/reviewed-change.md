@@ -222,16 +222,19 @@ role. Preparing that handoff does not itself authorize the sender to execute it.
    [planning → implementation](../handoffs/planning-to-implementation.md).
    Set outcome, authority, ownership, protected behavior, and evidence expectations.
    Distinguish controlling constraints from predicted files and techniques. Account
-   for material architectural assumptions and contrary cases; use existing evidence
-   fields for consequential material interface expectations and unavailable evidence.
+   for material architectural assumptions, contrary cases and capabilities needed
+   in the durable result. Use existing evidence fields for consequential material
+   interface expectations, unavailable evidence and any material correspondence
+   between delivered behavior and current guidance.
    Stop with the instantiated handoff; Planning does not implement.
 2. **Implement.** [Implementation](../roles/implementation.md) owns mechanics
    within those constraints. Before mutation, verify any supplied exact/approved
    source against its declared authoritative state using the local provenance
    checks above (and SAP where actually governing);
-   a candidate label alone is insufficient. Own required validation through a final
-   result. Only final success of all required checks for the immutable candidate
-   supports [implementation → review](../handoffs/implementation-to-review.md).
+   a candidate label alone is insufficient. Account for materially affected
+   guidance in the actual change and review evidence. Own required validation
+   through a final result. Only final success of all required checks for the immutable
+   candidate supports [implementation → review](../handoffs/implementation-to-review.md).
    Pending, queued, in-progress, cancelled, unexpectedly skipped, unresolved, or
    failed checks leave it incomplete; an open PR does not establish readiness.
    Correct and revalidate within existing authority or return incomplete state.
@@ -240,7 +243,8 @@ role. Preparing that handoff does not itself authorize the sender to execute it.
    conformity to a nonbinding forecast. Report scope, evidence limits and every
    material finding's effect, with valid dispositions or requested owner decisions;
    a recommendation is not an authority-owned disposition. Check architectural
-   assumptions, contrary cases and exchange claims where material. Approval versus
+   assumptions, contrary cases, delivery of the claimed durable result, exchange
+   claims and correspondence of affected guidance where material. Approval versus
    correction is not a complete findings record.
    Do not mutate the candidate; return the appropriate instantiated handoff.
 4. **Correct when authorized.** Use

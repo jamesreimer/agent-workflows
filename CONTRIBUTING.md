@@ -35,6 +35,14 @@ Consider this question during review:
 - Does this change introduce vendor, OS, path, or tool assumptions that need
   explanation or validation proportionate to its scope?
 
+When a change could materially affect current usage, setup, validation, security
+handling, or a consumer contract, compare the affected guidance with the candidate
+and its authoritative sources, including relevant unchanged files. Update
+inaccurate instructions, examples, and claims in the same change where authorized.
+In the PR, record any updates and briefly explain any material decision to retain
+checked guidance. Identify separately owned updates and interim limits on reliance.
+Apply the work's existing review requirements to these claims and explanations.
+
 Follow the [setup instructions](README.md#run-checks), stage intended new files,
 and run:
 
@@ -166,8 +174,9 @@ vulnerable packages or disable configuration-file discovery and executable
 nested options. Consumers relying on inline exceptions must deliberately adapt
 their authoring or configuration.
 
-Markdownlint CLI2 0.24.1 / markdownlint 0.42.1 uses RE2JS for native
-`frontMatter` expressions to protect against regular-expression denial of service.
+The locked Markdownlint CLI2 and its Markdownlint dependency use RE2JS for
+native `frontMatter` expressions to protect against regular-expression denial of
+service. See [the lockfile](package-lock.json) for the exact installed versions.
 Custom expressions using JavaScript RegExp-only features, including lookahead,
 may need compatible equivalents. Some older upstream documentation still describes
 JavaScript `RegExp`; verify custom patterns against the installed CLI. The default

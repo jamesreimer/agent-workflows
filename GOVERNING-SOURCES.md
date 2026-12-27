@@ -16,9 +16,9 @@ Past pins belong in Git and PR history.
 
 ## architectural-reasoning
 
-Architectural Reasoning Standard. Template edition: `3.0`.
+Architectural Reasoning Standard. Template edition: `5.0`.
 
-[Source standard](https://github.com/jamesreimer/standards-templates/blob/384304d7328394a654b121f47022b3eefb7cb712/templates/architectural-reasoning/standard.md).
+[Source standard](https://github.com/jamesreimer/standards-templates/blob/19b506256de40ba2e3b6b1d0f31ae6be0329f074/templates/architectural-reasoning/standard.md).
 
 ## operational-execution-contract
 

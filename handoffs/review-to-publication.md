@@ -175,6 +175,10 @@ Use relevant fields proportionately. A table row does not turn recommended
 context into a mandatory condition. Preserve required controls and explain material
 inapplicability; an empty placeholder supplies neither authority nor evidence.
 
+Use **Publication correspondence** and **Required checks and conditions** to
+carry applicable evidence that affected instructions describe the exact
+publication state and the distribution supplies the content it promises.
+
 | Input | Project-local value |
 | --- | --- |
 | Target and destination | `<repository>`; `<publication-target>` |

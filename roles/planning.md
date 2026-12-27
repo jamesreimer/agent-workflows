@@ -54,6 +54,21 @@ or effect, and genuinely irrelevant concepts need no empty sections.
 Keep canonical decisions and work tracking with their proper owners (PRR §§5–9).
 A workflow selection is not automatic standards adoption (SAM §§3–8).
 
+Assess adequacy against the Architectural Unit's responsibility and objectives.
+An established design that meets current requirements can still leave a
+potentially meaningful scientific, technological, or practical advancement worth
+investigating. Justifying investigation does not itself justify adopting the
+resulting architecture. The least-complex adequate architecture and justification
+tests for added complexity still apply (AR §8).
+
+Where architecture materially affects the ability to establish that the unit
+satisfies identified requirements, or the cost or timeliness of obtaining that
+evidence throughout its lifecycle, reasoning should consider those effects when
+comparing alternatives, including effects on other units or later lifecycle
+stages. Requirements for the evidence still apply, and improvements in evidence
+collection remain subject to the justification tests for added complexity. This
+consideration prescribes no technique, metric, tool, or record (AR §8).
+
 When material changes in requirements, assumptions, constraints or evidence call
 the target architecture into question, re-evaluate the intended durable model
 against current governing requirements (AR §9). Existing implementation and prior
@@ -88,6 +103,17 @@ that could defeat required acceptance or safety prevents a completion claim.
 Planning these checks grants no provider access or additional execution authority.
 
 ## Workflow-local operational guidance
+
+For a materially architectural result, identify what must be present to meet the
+unit's responsibilities and requirements across its expected lifecycle. Account
+for capabilities, authoritative information, external responsibilities and
+compatibility conditions that materially affect use, operation, recovery,
+maintenance or evolution. Identify who supplies them, who relies on them and the
+consequence of their absence. Distinguish durable capabilities from bounded
+transition work and retained evidence. In the existing [planning handoff](../handoffs/planning-to-implementation.md),
+record the intended durable result and use **Validation and acceptance evidence**
+for material completion checks, including agreement between delivered behavior and
+current instructions where people rely on them.
 
 For a materially architectural decision, revisit the intended target when changed
 assumptions or evidence undermine it. In the existing design/decision record, separate
