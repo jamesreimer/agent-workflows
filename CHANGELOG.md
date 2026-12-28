@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0] - 2026-12-28
+
+### Changed
+
+- **Breaking for copied Dependabot configurations:** Replace `eslint-tooling` with `routine-tooling`, narrow `@eslint/*` to `@eslint/js`, and group eligible Prettier and selected parser version updates. Review open Dependabot proposals during issue triage and before release preparation ([#94](https://github.com/jamesreimer/agent-workflows/pull/94)).
+- Update Markdownlint CLI2 from 0.24.2 to 0.25.0 and its locked js-yaml from 5.5.0 to 5.5.1 ([`75d8daf`](https://github.com/jamesreimer/agent-workflows/commit/75d8daf89273334bfecc155e32b0d96606669fc8), [#84](https://github.com/jamesreimer/agent-workflows/pull/84)).
+
 ## [0.5.0] - 2026-12-27
 
 _Research & Decision and Evidence → Challenge retain their Working status._
@@ -113,6 +120,7 @@ _Pre-1.0 source-library changes require deliberate consumer updates; governing-s
 
 _Initial pre-1.0 library release with four role profiles, five handoff templates, a reviewed-change composition, authority/evidence separation, and repository qualification support._
 
+[0.6.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.6.0
 [0.5.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.5.0
 [0.4.1]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.4.1
 [0.4.0]: https://github.com/jamesreimer/agent-workflows/releases/tag/v0.4.0
