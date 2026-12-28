@@ -78,6 +78,10 @@ verification failure; do not continue to a later publication step. Step 5 define
 the sole exception for an audit reporting known findings. It requires an explicit
 current local risk disposition.
 
+Before preparing a release,
+[review open Dependabot PRs](CONTRIBUTING.md#reviewing-dependabot-pull-requests).
+Reviewed proposals may remain open and outside the release scope.
+
 1. Confirm `origin` is `jamesreimer/agent-workflows`, fetch current `main` and
    tags, and require a clean working tree:
 
